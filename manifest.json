@@ -1,0 +1,45 @@
+{
+  "manifest_version": "0.3",
+  "name": "trello-mcp",
+  "display_name": "Trello",
+  "version": "1.0.0",
+  "description": "Access your Trello boards, lists, cards, labels, and checklists from Claude",
+  "author": {
+    "name": "Chris"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "TRELLO_API_KEY": "${user_config.api_key}",
+        "TRELLO_API_TOKEN": "${user_config.api_token}"
+      }
+    }
+  },
+  "tools_generated": true,
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "Trello API Key",
+      "description": "Your Trello API key from https://trello.com/app-key",
+      "sensitive": true,
+      "required": true
+    },
+    "api_token": {
+      "type": "string",
+      "title": "Trello API Token",
+      "description": "Your Trello user token from https://trello.com/app-key",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["win32", "darwin", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
